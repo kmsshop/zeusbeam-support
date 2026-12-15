@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="favicon.png">
 <title>제우스빔 고객지원센터</title>
 <meta name="claude:search" content="제우스빔 빔프로젝터 고객지원센터 홈페이지. 고객이 질문을 검색하거나 카테고리와 모델을 골라 FAQ 답변을 보고, A/S 접수 방법과 사용 가이드를 확인하고, 카카오 1:1 상담으로 연결된다. 남색과 노란색 번개 로고의 헬프센터, 고객센터 FAQ 사이트.">
 <meta name="description" content="제우스빔 빔프로젝터 고객지원센터 - 자주 묻는 질문, A/S 접수, 사용 가이드, 1:1 상담">
@@ -25,7 +26,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:28px;height:64px}
 .logo{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.02em;font-size:19px}
-.logo .mark{width:30px;height:30px;border-radius:8px;background:var(--navy);display:grid;place-items:center}
+.logo img{display:block;width:62px;height:auto}
 .logo small{font-weight:600;color:var(--sub);font-size:14px;margin-left:2px}
 nav.gnb{display:flex;gap:4px;flex:1}
 nav.gnb a{padding:8px 12px;border-radius:8px;font-weight:600;font-size:15px;color:#333b50}
@@ -39,7 +40,7 @@ nav.gnb a:hover,nav.gnb a.on{background:var(--bg);color:var(--blue)}
 
 /* hero */
 .hero{background:radial-gradient(1200px 400px at 85% -10%,#24408f 0,transparent 60%),linear-gradient(160deg,var(--navy) 0,var(--navy2) 100%);color:#fff;padding:64px 0 88px;position:relative;overflow:hidden}
-.hero .beam{position:absolute;right:-80px;top:-40px;width:520px;height:520px;opacity:.10;pointer-events:none}
+.hero .beam{position:absolute;right:-40px;top:50px;width:480px;height:auto;opacity:.08;pointer-events:none}
 .hero h1{font-size:38px;letter-spacing:-.03em;margin:0 0 8px;line-height:1.25}
 .hero h1 em{font-style:normal;color:var(--bolt)}
 .hero p.lead{margin:0 0 28px;color:#c6cfe6;font-size:17px}
@@ -221,6 +222,7 @@ footer .fl{display:flex;gap:16px;margin-bottom:12px;flex-wrap:wrap}
   .side a span{display:none}
 }
 @media (max-width:720px){
+  .hero .beam{display:none}
   nav.gnb{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;padding:10px;border-bottom:1px solid var(--line)}
   nav.gnb.open{display:flex}
   .menu-btn{display:block}
@@ -242,7 +244,7 @@ footer .fl{display:flex;gap:16px;margin-bottom:12px;flex-wrap:wrap}
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#"><span class="mark"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M9.5 0 1 10.5h5.5L5 18l9.5-11.5H9L9.5 0z" fill="#ffc21a"/></svg></span>ZEUSBEAM<small>고객지원</small></a>
+    <a class="logo" href="#"><img src="logo.png" alt="ZEUS" width="62" height="40"><small>고객지원</small></a>
     <nav class="gnb" id="gnb">
       <a href="#faq" data-nav="faq">자주 묻는 질문</a>
       <a href="#models" data-nav="models">제품별 지원</a>
@@ -434,7 +436,7 @@ function contactBlock(){
 function viewHome(){
   return `
   <section class="hero">
-    <svg class="beam" viewBox="0 0 100 100"><path d="M58 0 18 58h24l-8 42 48-62H56z" fill="#ffc21a"/></svg>
+    <img class="beam" src="logo-white.png" alt="">
     <div class="wrap">
       <h1>제우스빔 <em>고객지원센터</em>입니다.<br>무엇을 도와드릴까요?</h1>
       <p class="lead">${QS.length}개의 자주 묻는 질문에서 바로 답을 찾아보세요. 제품을 선택하면 내 모델에 맞는 답만 보여드려요.</p>
